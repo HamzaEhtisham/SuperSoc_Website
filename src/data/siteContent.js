@@ -441,10 +441,12 @@ export const site = {
     eyebrow: `ABOUT ${brand.toUpperCase()}`,
     title: 'Engineered for Resilient, Multi-Engine Defense',
     subtitle: `${brand} is built around a resilient, multi-engine security core—grounded in the principle that modern defense should never depend on a single point of failure. Engineered in Karachi, Pakistan, our focus is transparent, research-backed security infrastructure that unifies detection, intelligence, correlation, and safe response.`,
-    founders: [
+    members: [
       {
         initials: 'HE',
         name: 'Hamza Ehtisham',
+        phone: '0332 1335180',
+        linkedin: 'https://www.linkedin.com/in/hamza-ehtisham-896a962b5/',
         role: 'Co-Founder · Security Engineering & Full-Stack Architecture',
         description:
           'Focuses on SIEM/SOAR pipelines, VAPT workflows, FastAPI backend architecture, and product engineering.',
@@ -452,8 +454,26 @@ export const site = {
       {
         initials: 'MS',
         name: 'Muhammad Saad',
+        phone: '0319 3077899',
+        linkedin: 'https://www.linkedin.com/in/muhammad-saad-847a06292/',
         role: 'Co-Founder · Full-Stack & Detection Engineering',
         description: `Focuses on ${brand} platform development, detection lab engineering, and full-stack web architecture.`,
+      },
+      {
+        initials: 'HN',
+        name: 'Hafsa Nadeem',
+        linkedin: 'https://www.linkedin.com/in/hafsa-nadeem-siddiqui-46512a248/',
+        role: 'AI Automation & Intelligence Engineer',
+        description:
+          'Focuses on AI automation, intelligent workflows, Python development, and AI agent solutions, with an interest in building scalable automation systems.',
+      },
+      {
+        initials: 'SMI',
+        name: 'Syeda Maheen Izhar',
+        linkedin: 'https://www.linkedin.com/in/syeda-maheen-zaidi-b64b32320',
+        role: 'Software Developer · Frontend & Platform Development',
+        description:
+          'Focuses on frontend development, responsive UI design, and building user-friendly, scalable applications.',
       },
     ],
     repoLabel: `View ${brand} on GitHub`,

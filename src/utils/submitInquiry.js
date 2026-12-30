@@ -1,4 +1,4 @@
-const endpoint = import.meta.env?.VITE_FORM_ENDPOINT?.trim()
+const endpoint = import.meta.env?.VITE_FORM_ENDPOINT?.trim() ?? 'https://formspree.io/f/xdezjepl'
 export const isPreview = !endpoint
 
 export function validateInquiry({ name, email }) {
@@ -22,7 +22,7 @@ export async function submitInquiry(data, url = endpoint) {
   try {
     const response = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(data),
       signal: controller.signal,
     })

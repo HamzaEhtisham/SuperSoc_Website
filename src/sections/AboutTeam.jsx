@@ -1,5 +1,5 @@
 import TiltCard from '../components/TiltCard'
-import { Github } from 'lucide-react'
+import { Github, Linkedin, Phone } from 'lucide-react'
 import { site } from '../data/siteContent'
 import SectionHeader from '../components/SectionHeader'
 export default function AboutTeam() {
@@ -19,7 +19,7 @@ export default function AboutTeam() {
           </a>
         </div>
         <div className="grid gap-4">
-          {site.team.founders.map(({ name, initials, role, description }) => (
+          {site.team.members.map(({ name, initials, role, description, linkedin, phone }) => (
             <TiltCard key={name}>
               <div className="flex items-center gap-4">
                 <span
@@ -28,12 +28,33 @@ export default function AboutTeam() {
                 >
                   {initials}
                 </span>
-                <div>
-                  <h3>{name}</h3>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3>{name}</h3>
+                    <a
+                      href={linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${name} on LinkedIn (opens in a new tab)`}
+                      className="grid size-10 shrink-0 place-items-center rounded-full text-sky-300 transition-colors hover:bg-royal/20 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300"
+                    >
+                      <Linkedin size={20} aria-hidden="true" />
+                    </a>
+                  </div>
                   <p className="mt-1 text-sm leading-relaxed text-sky-200">{role}</p>
                 </div>
               </div>
               <p className="body mt-4">{description}</p>
+              {phone && (
+                <a
+                  href={`tel:${phone.replace(/^0/, '+92').replaceAll(' ', '')}`}
+                  aria-label={`Call ${name} at ${phone}`}
+                  className="mt-2 inline-flex min-h-11 items-center gap-2 rounded font-mono text-sm text-sky-300 hover:text-white focus-visible:outline focus-visible:outline-sky-300"
+                >
+                  <Phone size={16} aria-hidden="true" />
+                  {phone}
+                </a>
+              )}
             </TiltCard>
           ))}
         </div>

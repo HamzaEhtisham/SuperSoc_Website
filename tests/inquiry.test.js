@@ -46,6 +46,15 @@ test('preview records the inquiry only in session storage', async (t) => {
   assert.equal(spy.mock.calls.length, 0)
 })
 
+test('inquiries default to Formspree and request a JSON response', async (t) => {
+  const request = t.mock.method(globalThis, 'fetch', async () => Response.json({ ok: true }))
+  assert.equal(await submitInquiry(inquiry), 'success')
+  const [url, options] = request.mock.calls[0].arguments
+  assert.equal(url, 'https://formspree.io/f/xdezjepl')
+  assert.equal(options.headers.Accept, 'application/json')
+  assert.deepEqual(JSON.parse(options.body), inquiry)
+})
+
 test('configured endpoint receives a JSON POST and returns success only on a successful response', async (t) => {
   const endpoint = 'https://example.invalid/contact'
   const request = t.mock.method(

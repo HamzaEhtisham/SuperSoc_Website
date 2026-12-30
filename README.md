@@ -18,9 +18,9 @@ For real captures, put approved images in `public/lab/` and set each correspondi
 
 ## Inquiry delivery
 
-Without a configured endpoint, confirmed requests stay in the current tab's session storage. Closing the tab normally ends the session. No email or network submission occurs in this mode.
+The Early Access form sends inquiries to Formspree by default in development and production. For local preview, copy `.env.example` to `.env.local`, leave `VITE_FORM_ENDPOINT=` empty and restart Vite. Preview requests stay in the current tab's session storage.
 
-For delivery, copy `.env.example` to `.env.local`, set `VITE_FORM_ENDPOINT` to your HTTPS handler URL and restart or rebuild. The URL is public. Keep credentials on your server. The handler must accept POST JSON with string fields `name`, `email`, `company`, `inquiryType` and `message`, validate the input and return a 2xx status on acceptance. Enable CORS for the deployed origin when using a separate domain. Requests time out after 15 seconds.
+To override Formspree, set `VITE_FORM_ENDPOINT` to your HTTPS handler URL and restart or rebuild. The URL is public. Keep credentials on your server. The handler must accept POST JSON with string fields `name`, `email`, `company`, `inquiryType` and `message`, validate the input and return a 2xx status on acceptance. Enable CORS for the deployed origin when using a separate domain. Requests time out after 15 seconds.
 
 ## Rendering
 
